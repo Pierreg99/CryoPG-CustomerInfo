@@ -1,0 +1,16 @@
+name: Customer center validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check.py
+      - run: node --check assets/site.js && node --check assets/maximum.js && node --check assets/proposal.js && node --check assets/brief-core.js
+      - run: node tests/brief.test.cjs

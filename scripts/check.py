@@ -9,7 +9,8 @@ for p in root.glob("assets/**/*.svg"):
     try: ET.parse(p)
     except ET.ParseError as e: issues.append(f"{p}: {e}")
 for p in root.rglob("*.md"):
-    for link in re.findall(r"\]\(([^ )]+)\)",p.read_text()):
+    for match in re.finditer(r'\]\(([^ )]+)\)|(?:src|href)="([^"]+)"',p.read_text()):
+        link=match.group(1) or match.group(2)
         if ":" in link or link.startswith("#"): continue
         if not (p.parent/link.split("#")[0]).exists(): issues.append(f"{p}: {link}")
 class Check(HTMLParser):
@@ -31,5 +32,8 @@ if {p.name for p in (root/"docs/de").glob("*.md")} != {p.name for p in (root/"do
     issues.append("language file parity")
 phases=re.findall(r"^\| (\d{3}) \|",(root/"ROADMAP.md").read_text(),re.M)
 if phases != [f"{i:03d}" for i in range(1,101)]: issues.append("phase count/order")
+if {p.name for p in (root/"templates/de").glob("*.md")} != {p.name for p in (root/"templates/en").glob("*.md")}:
+    issues.append("template language parity")
+if len(list((root/"assets/projects").glob("*.svg"))) != 12: issues.append("project illustration count")
 if issues: raise SystemExit("\n".join(issues))
 print("PASS: SVG XML, local links, HTML references, language file parity, 100 phases")
