@@ -1,14 +1,35 @@
-# Cryogenic Cyber Enterprise
+# OBSIDIAN AURORA / Design system V2
 
-## Tokens
+![Visual identity](../assets/brand/hero.svg)
 
-| Token | Value |
-|---|---|
-| Background | #081326 |
-| Surface | #111e35 |
-| Foreground | #f1f5f9 |
-| Muted | #b9c9de |
-| Ice | #67e8f9 |
-| Violet | #c4b5fd |
+## Art direction
+Deep obsidian canvas, precision geometry, ice-cyan accents, violet spectrum, editorial typography. The customer journey uses consistent bilingual calls to action rather than decorative badges. All graphics are editable local SVG, with no external font or tracker dependencies.
 
-Local SVG artwork, system fonts, semantic headings, visible keyboard focus, responsive cards, reduced-motion handling. No external trackers or fonts in the static page. SVG CTA links have text alternatives. The design is intentionally dark with no forced animation. Browser and assistive-technology validation remain manual gates.
+| Token | Value | Role |
+|---|---|---|
+| Obsidian | #080c18 | Canvas |
+| Surface | #121c30 | Cards |
+| Text | #f1f5ff | Main text |
+| Muted | #c0cde0 | Body text |
+| Ice | #6ee7f9 | Primary action |
+| Aurora | #c4b5fd | Secondary accent |
+| Focus | #fcd34d | Keyboard focus |
+| Border | #364660 | Visual separators |
+
+## Component contracts
+
+| Component | Source | States |
+|---|---|---|
+| Brand mark and hero | assets/brand | Static, responsive |
+| Capability cards | assets/cards | Link |
+| CTA panels | assets/cta | Link |
+| Engagement cards | assets/offers | Link |
+| Web card | assets/site.css | Default, hover, focus within |
+| Language controls | index.html / site.js | DE, EN, pressed |
+| Inquiry | index.html / site.js | Disabled until JS, native invalid, mailto handoff |
+
+## Validation gates
+- Repeat static checks with `python3 scripts/check.py`.
+- Browser, actual rendering, screen reader, contrast sampling over gradients and email app: manual tests required.
+- Responsive breakpoints: 600px and adaptive grid; reduced-motion support included.
+- No production publication or business approval implied.

@@ -1,31 +1,62 @@
 <div align="center">
 
-![Cryopg.it Customer Info Center](assets/brand/hero.svg)
+![Cryopg.it Customer Info Center — Obsidian Aurora](assets/brand/hero.svg)
 
-**Digital solutions. Clear collaboration. / Digitale Lösungen. Klare Zusammenarbeit.**
+**Intelligent digital solutions · Individuelle digitale Lösungen**
 
-[🇩🇪 Deutsch](docs/de/README.md) · [🇬🇧 English](docs/en/README.md) · [🌐 Website source](index.html) · [🧭 100-phase roadmap](ROADMAP.md)
+[![Deutsch / Customer Info DE](assets/cta/de.svg)](docs/de/README.md) [![English / Customer Info EN](assets/cta/en.svg)](docs/en/README.md)
 
-[![PROJEKT STARTEN / START PROJECT](assets/cta/project.svg)](mailto:pierregnauk14@gmail.com?subject=Project%20inquiry)
-[![ANGEBOT / REQUEST QUOTE](assets/cta/offer.svg)](mailto:pierregnauk14@gmail.com?subject=Quote%20request)
-[![DOKUMENTATION / DOCS](assets/cta/docs.svg)](docs/README.md)
-[![PORTFOLIO / PROJECTS](assets/cta/portfolio.svg)](docs/en/projects.md)
-[![KONTAKT / CONTACT](assets/cta/contact.svg)](mailto:pierregnauk14@gmail.com)
+[![Projekt starten / Start a project](assets/cta/project.svg)](mailto:pierregnauk14@gmail.com?subject=Project%20inquiry) [![Angebot anfragen / Request a quote](assets/cta/offer.svg)](mailto:pierregnauk14@gmail.com?subject=Quote%20request)
+
+[![Dokumentation / Documentation](assets/cta/docs.svg)](docs/README.md) [![Projektideen / Explore projects](assets/cta/portfolio.svg)](docs/en/projects.md) [![Kontakt aufnehmen / Get in touch](assets/cta/contact.svg)](mailto:pierregnauk14@gmail.com)
+
+[Website source](index.html) · [100-phase roadmap](ROADMAP.md) · [Design system](docs/design-system.md) · [Deployment](DEPLOYMENT.md)
 
 </div>
 
-## ◈ Leistungen / Services
+## 01 / CAPABILITY ATLAS — Leistungsbereiche
 
-| | Deutsch | English |
-|---|---|---|
-| ![AI & LLM systems](assets/icons/ai.svg) | **KI & LLM-Systeme** — KI-Assistenten, RAG, Evaluierung und Modellintegration. | **AI & LLM systems** — AI assistants, RAG, evaluation and model integration. |
-| ![Software engineering](assets/icons/software.svg) | **Softwareentwicklung** — Individuelle Anwendungen, APIs, Web- und Desktop-Software. | **Software engineering** — Custom applications, APIs, web and desktop software. |
-| ![Automation](assets/icons/automation.svg) | **Automatisierung** — Workflows, Datenprozesse und kontrollierte Agenten. | **Automation** — Workflows, data processes and governed agents. |
-| ![SaaS & platforms](assets/icons/saas.svg) | **SaaS & Plattformen** — MVPs, Dashboards, modulare Plattformarchitekturen. | **SaaS & platforms** — MVPs, dashboards, modular platform architecture. |
-| ![UI/UX & design](assets/icons/design.svg) | **UI/UX & Design** — Responsive Oberflächen, Designsysteme und Prototypen. | **UI/UX & design** — Responsive interfaces, design systems and prototypes. |
-| ![Plugins & MCP](assets/icons/plugins.svg) | **Plugins & MCP** — Tool-Integration, Schnittstellen und Berechtigungsmodelle. | **Plugins & MCP** — Tool integration, interfaces and permission models. |
-| ![Vision & media](assets/icons/vision.svg) | **Vision & Medien** — Bildanalyse, kreative Medien und visuelle Prototypen. | **Vision & media** — Image analysis, creative media and visual prototypes. |
-| ![Architecture & consulting](assets/icons/architecture.svg) | **Architektur & Beratung** — Technische Konzepte, Machbarkeitsanalysen und Modernisierung. | **Architecture & consulting** — Technical concepts, feasibility assessments and modernization. |
+<table>
+<tr>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/ai.svg" alt="KI &amp; LLM / AI &amp; LLM — Assistants · RAG · Evaluation" width="550"></a></td>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/software.svg" alt="Softwareentwicklung / Software engineering — Apps · APIs · Systems" width="550"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/automation.svg" alt="Automatisierung / Automation — Workflows · Agents · Data" width="550"></a></td>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/saas.svg" alt="SaaS &amp; Plattformen / SaaS &amp; Platforms — MVPs · Dashboards · Cloud" width="550"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/design.svg" alt="UI/UX Design / UI/UX Design — Interfaces · Systems · Prototypes" width="550"></a></td>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/plugins.svg" alt="Plugins &amp; MCP / Plugins &amp; MCP — Tools · APIs · Integration" width="550"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/vision.svg" alt="Vision &amp; Medien / Vision &amp; Media — Images · Media · Vision" width="550"></a></td>
+<td width="50%"><a href="docs/de/services.md"><img src="assets/cards/architecture.svg" alt="Architektur &amp; Beratung / Architecture &amp; consulting — Discovery · Planning · Strategy" width="550"></a></td>
+</tr>
+</table>
+
+[Alle Leistungen DE](docs/de/services.md) · [All services EN](docs/en/services.md)
+
+## 02 / ENGAGEMENT — Angebote
+
+<table>
+<tr>
+<td width="50%"><a href="mailto:pierregnauk14@gmail.com?subject=DISCOVERY%20inquiry"><img src="assets/offers/discovery.svg" width="550" alt="DISCOVERY / Analyse &amp; Strategie / Discovery &amp; strategy"></a></td>
+<td width="50%"><a href="mailto:pierregnauk14@gmail.com?subject=PROTOTYPE%20inquiry"><img src="assets/offers/prototype.svg" width="550" alt="PROTOTYPE / Design &amp; Prototyp / Design &amp; prototype"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="mailto:pierregnauk14@gmail.com?subject=BUILD%20inquiry"><img src="assets/offers/build.svg" width="550" alt="BUILD / Entwicklung &amp; Übergabe / Engineering &amp; handover"></a></td>
+<td width="50%"><a href="mailto:pierregnauk14@gmail.com?subject=EVOLVE%20inquiry"><img src="assets/offers/evolve.svg" width="550" alt="EVOLVE / Wartung &amp; Erweiterung / Maintenance &amp; evolution"></a></td>
+</tr>
+</table>
+
+[Angebote DE](docs/de/offers.md) · [Offers EN](docs/en/offers.md) — Preise auf Anfrage / Pricing on request.
+
+## 03 / PROJECT JOURNEY — Projektablauf
+
+![Six-stage bilingual project workflow](assets/brand/journey.svg)
+
+[Projektablauf DE](docs/de/process.md) · [Process EN](docs/en/process.md) · [Projektbrief / Project brief](docs/de/brief.md)
 
 ## ◈ Customer navigation
 
@@ -39,13 +70,6 @@
 | Kontakt / Contact | [DE](docs/de/contact.md) | [EN](docs/en/contact.md) |
 | Daten & Sicherheit / Data & security | [DE](docs/de/data.md) | [EN](docs/en/data.md) |
 | Projektbrief / Project brief | [DE](docs/de/brief.md) | [EN](docs/en/brief.md) |
-
-## ◈ Von der Idee zum Projekt / From idea to project
-
-```mermaid
-flowchart LR
- A[Inquiry / Anfrage] --> B[Discovery / Klärung] --> C[Proposal / Angebot] --> D[Agreement / Vereinbarung] --> E[Implementation / Umsetzung] --> F[Acceptance / Abnahme]
-```
 
 ## ◈ Kontakt / Contact
 

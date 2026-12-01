@@ -1,3 +1,5 @@
+![Cryopg.it](../../assets/brand/hero.svg)
+
 # Customer information
 
 [← Customer Info Center](../../README.md) · [Deutsch](../de/README.md)
@@ -12,3 +14,6 @@
 - [Project brief](brief.md)
 
 [Start a project](mailto:pierregnauk14@gmail.com?subject=Project%20inquiry)
+
+
+[![Start a project](../../assets/cta/project.svg)](mailto:pierregnauk14@gmail.com?subject=Project%20inquiry) [![Request a quote](../../assets/cta/offer.svg)](mailto:pierregnauk14@gmail.com?subject=Quote%20request)
