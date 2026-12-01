@@ -16,7 +16,7 @@
 
 ![Maximum Experience](assets/brand/maximum.svg)
 
-[Projektgalerie DE](docs/de/projects.md) · [Project gallery EN](docs/en/projects.md) · [Customer toolkit](docs/toolkit.md)
+[Projektgalerie DE](docs/de/projects.md) · [Project gallery EN](docs/en/projects.md) · [Customer toolkit](docs/toolkit.md) · [Maximum Experience documentation](docs/maximum-experience.md)
 
 ## 01 / CAPABILITY ATLAS — Leistungsbereiche
 
