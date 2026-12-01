@@ -14,6 +14,10 @@
 
 </div>
 
+![Maximum Experience](assets/brand/maximum.svg)
+
+[Projektgalerie DE](docs/de/projects.md) · [Project gallery EN](docs/en/projects.md) · [Customer toolkit](docs/toolkit.md)
+
 ## 01 / CAPABILITY ATLAS — Leistungsbereiche
 
 <table>
@@ -52,7 +56,36 @@
 
 [Angebote DE](docs/de/offers.md) · [Offers EN](docs/en/offers.md) — Preise auf Anfrage / Pricing on request.
 
-## 03 / PROJECT JOURNEY — Projektablauf
+## 03 / PROJECT LAB — Projektgalerie
+
+Illustrative project concepts / Beispielhafte Projektideen, keine Kundenreferenzen.
+
+<table>
+<tr>
+<td width="33%"><a href="docs/en/projects.md#knowledge"><img src="assets/projects/knowledge.svg" alt="KI-Wissensassistent / AI knowledge assistant" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#automation"><img src="assets/projects/automation.svg" alt="Automations-Hub / Automation hub" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#portal"><img src="assets/projects/portal.svg" alt="Kundenportal / Customer portal" width="400"></a></td>
+</tr>
+<tr>
+<td width="33%"><a href="docs/en/projects.md#saas"><img src="assets/projects/saas.svg" alt="SaaS-MVP / SaaS MVP" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#mcp"><img src="assets/projects/mcp.svg" alt="MCP-Integration / MCP integration" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#vision"><img src="assets/projects/vision.svg" alt="Vision-Prototyp / Vision prototype" width="400"></a></td>
+</tr>
+<tr>
+<td width="33%"><a href="docs/en/projects.md#dashboard"><img src="assets/projects/dashboard.svg" alt="Analytics-Dashboard / Analytics dashboard" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#design"><img src="assets/projects/design.svg" alt="Designsystem / Design system" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#support"><img src="assets/projects/support.svg" alt="Support-Assistent / Support assistant" width="400"></a></td>
+</tr>
+<tr>
+<td width="33%"><a href="docs/en/projects.md#integration"><img src="assets/projects/integration.svg" alt="API-Orchestrator / API orchestrator" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#media"><img src="assets/projects/media.svg" alt="Kreativstudio / Creative studio" width="400"></a></td>
+<td width="33%"><a href="docs/en/projects.md#modernize"><img src="assets/projects/modernize.svg" alt="Systemmodernisierung / System modernization" width="400"></a></td>
+</tr>
+</table>
+
+[Alle Projektideen DE](docs/de/projects.md) · [All project ideas EN](docs/en/projects.md)
+
+## 04 / PROJECT JOURNEY — Projektablauf
 
 ![Six-stage bilingual project workflow](assets/brand/journey.svg)
 
