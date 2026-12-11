@@ -5,3 +5,5 @@
 [100 phases](../ROADMAP.md) · [Design system](design-system.md)
 
 [Maximum Experience V3](maximum-experience.md) · [Customer toolkit / Kundenvorlagen](toolkit.md)
+
+[Astra V4 architecture](astra-platform.md) · [Project advisor DE](de/advisor.md) · [Project advisor EN](en/advisor.md)

@@ -14,3 +14,15 @@ jobs:
       - run: python3 scripts/check.py
       - run: node --check assets/site.js && node --check assets/maximum.js && node --check assets/proposal.js && node --check assets/brief-core.js
       - run: node tests/brief.test.cjs
+      - run: node --check assets/advisor-core.js && node --check assets/astra.js && node tests/advisor.test.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.test.cjs
