@@ -16,7 +16,7 @@ jobs:
       - run: node tests/brief.test.cjs
       - run: node --check assets/advisor-core.js && node --check assets/astra.js && node tests/advisor.test.cjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
