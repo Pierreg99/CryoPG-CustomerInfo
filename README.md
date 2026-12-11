@@ -18,6 +18,14 @@
 
 [Projektgalerie DE](docs/de/projects.md) · [Project gallery EN](docs/en/projects.md) · [Customer toolkit](docs/toolkit.md) · [Maximum Experience documentation](docs/maximum-experience.md)
 
+## ASTRA V4 — Project advisor / Projektberater
+
+[![Projekt starten / Start a project](assets/cta/project.svg)](mailto:pierregnauk14@gmail.com?subject=Project%20inquiry)
+
+**28 goal/domain combinations · Adaptive light/dark interface · Local project brief · Browser regression suite**
+
+[Projektberater DE](docs/de/advisor.md) · [Project advisor EN](docs/en/advisor.md) · [Architecture & validation](docs/astra-platform.md) · [Phases 101–120](ROADMAP-V4.md)
+
 ## 01 / CAPABILITY ATLAS — Leistungsbereiche
 
 <table>
