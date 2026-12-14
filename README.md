@@ -14,6 +14,14 @@
 
 </div>
 
+![ASTRA V5 — Project Intelligence](assets/brand/astra-v5.svg)
+
+[![Projektstudio / Workspace](assets/cta/workspace.svg)](workspace.html)
+
+**200 documented phases · Scope studio · Task board · Portable project files · Local-first**
+
+[Projektstudio DE](docs/de/workspace.md) · [Workspace EN](docs/en/workspace.md) · [Architecture & validation](docs/astra-v5.md) · [Phases 121–200](ROADMAP-V5.md)
+
 ![Maximum Experience](assets/brand/maximum.svg)
 
 [Projektgalerie DE](docs/de/projects.md) · [Project gallery EN](docs/en/projects.md) · [Customer toolkit](docs/toolkit.md) · [Maximum Experience documentation](docs/maximum-experience.md)
