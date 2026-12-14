@@ -1,0 +1,22 @@
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.CryoWorkspace=api;})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const dimensions=["features","integrations","data","design","deployment","assurance"];
+const fields={name:100,objective:1500,success:1000,budget:100,timeline:100};
+const statuses=["todo","doing","done"], priorities=["must","should","could"];
+function blank(){return {version:1,project:{name:"",objective:"",success:"",budget:"",timeline:""},scope:Object.fromEntries(dimensions.map(k=>[k,0])),tasks:[]};}
+function record(v){return v!==null&&typeof v==="object"&&!Array.isArray(v);}
+function clean(v,max){if(typeof v!=="string"||v.length>max)throw new Error("Invalid text");return v;}
+function validate(v){if(!record(v)||v.version!==1||!record(v.project)||!record(v.scope)||!Array.isArray(v.tasks)||v.tasks.length>50)throw new Error("Invalid workspace");const out=blank();
+for(const k of Object.keys(fields))out.project[k]=clean(v.project[k],fields[k]);
+for(const k of dimensions){const n=v.scope[k];if(!Number.isInteger(n)||n<0||n>3)throw new Error("Invalid scope");out.scope[k]=n;}
+const ids=new Set();for(const t of v.tasks){if(!record(t)||!Number.isInteger(t.id)||t.id<1||t.id>1000000||ids.has(t.id)||!statuses.includes(t.status)||!priorities.includes(t.priority))throw new Error("Invalid task");const title=clean(t.title,140).trim();if(!title)throw new Error("Empty task");ids.add(t.id);out.tasks.push({id:t.id,title,priority:t.priority,status:t.status});}return out;}
+function assess(scope){const values=dimensions.map(k=>scope[k]);if(values.some(n=>!Number.isInteger(n)||n<0||n>3))throw new Error("Invalid scope");const points=values.reduce((a,b)=>a+b,0);return {points,max:18,level:points<=5?"focused":points<=11?"extended":"complex"};}
+function stats(tasks){const total=tasks.length,done=tasks.filter(t=>t.status==="done").length;return {total,done,doing:tasks.filter(t=>t.status==="doing").length,todo:tasks.filter(t=>t.status==="todo").length,percent:total?Math.round(done/total*100):0};}
+function add(state,title,priority){const s=validate(state);title=clean(title,140).trim();if(!title||!priorities.includes(priority)||s.tasks.length>=50)throw new Error("Invalid task");let id=1;const used=new Set(s.tasks.map(t=>t.id));while(used.has(id))id++;s.tasks.push({id,title,priority,status:"todo"});return s;}
+function change(state,id,patch){const s=validate(state);const t=s.tasks.find(t=>t.id===id);if(!t)throw new Error("Unknown task");if(Object.hasOwn(patch,"status")){if(!statuses.includes(patch.status))throw new Error("Invalid status");t.status=patch.status;}if(Object.hasOwn(patch,"priority")){if(!priorities.includes(patch.priority))throw new Error("Invalid priority");t.priority=patch.priority;}return s;}
+function remove(state,id){const s=validate(state);s.tasks=s.tasks.filter(t=>t.id!==id);return s;}
+function parse(raw){if(typeof raw!=="string"||raw.length>100000)throw new Error("File too large");return validate(JSON.parse(raw));}
+function serialize(state){return JSON.stringify(validate(state),null,2);}
+function summary(state,lang){const s=validate(state),a=assess(s.scope),de=lang==="de";const labels=de?["Projekt","Ziel","Erfolgskriterien","Budget","Termin"]:["Project","Objective","Success criteria","Budget","Timeline"];const levels=de?{focused:"Fokussiert",extended:"Erweitert",complex:"Komplex"}:{focused:"Focused",extended:"Extended",complex:"Complex"};const dims=de?["Funktionen","Integrationen","Daten","Design","Bereitstellung","Qualität"]:["Features","Integrations","Data","Design","Deployment","Assurance"];const st=de?{todo:"Offen",doing:"In Arbeit",done:"Erledigt"}:{todo:"To do",doing:"Doing",done:"Done"};const pr=de?{must:"Muss",should:"Soll",could:"Kann"}:{must:"Must",should:"Should",could:"Could"};return ["CRYOPG.IT / ASTRA V5",...Object.keys(fields).map((k,i)=>labels[i]+": "+s.project[k]),"", (de?"Umfang (Heuristik)":"Scope (heuristic)")+": "+a.points+"/18 — "+levels[a.level],...dimensions.map((k,i)=>dims[i]+": "+s.scope[k]+"/3"),"",de?"Aufgaben":"Tasks",...s.tasks.map(t=>"- ["+st[t.status]+"] ["+pr[t.priority]+"] "+t.title),"",de?"Keine Preis- oder Terminzusage.":"No price or schedule commitment."].join("\n");}
+return {dimensions,fields,statuses,priorities,blank,validate,assess,stats,add,change,remove,parse,serialize,summary};
+});
