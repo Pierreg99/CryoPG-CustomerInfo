@@ -1,43 +1,37 @@
-"""Static integrity checks; no network or third-party packages."""
+"""Check customer-only scope, language parity and static links."""
 from pathlib import Path
+from html.parser import HTMLParser
 import re
 import xml.etree.ElementTree as ET
-from html.parser import HTMLParser
 root=Path(__file__).resolve().parents[1]
-issues=[]
-for p in root.glob("assets/**/*.svg"):
+errors=[]
+allowed={'README.md','services.md','offers.md','process.md','faq.md','contact.md','data.md'}
+for lang in ('de','en'):
+    if {p.name for p in (root/'docs'/lang).glob('*.md')} != allowed: errors.append('language scope '+lang)
+for p in root.glob('assets/**/*.svg'):
     try: ET.parse(p)
-    except ET.ParseError as e: issues.append(f"{p}: {e}")
-for p in root.rglob("*.md"):
-    for match in re.finditer(r'\]\(([^ )]+)\)|(?:src|href)="([^"]+)"',p.read_text()):
-        link=match.group(1) or match.group(2)
-        if ":" in link or link.startswith("#"): continue
-        if not (p.parent/link.split("#")[0]).exists(): issues.append(f"{p}: {link}")
+    except ET.ParseError as exc: errors.append(str(exc))
+for p in root.rglob('*.md'):
+    for link in re.findall(r'\]\(([^ )]+)\)',p.read_text()):
+        if ':' not in link and not link.startswith('#') and not (p.parent/link.split('#')[0]).exists(): errors.append(f'{p}: {link}')
 class Check(HTMLParser):
-    def __init__(self):
-        super().__init__(); self.ids=set(); self.refs=[]
+    def __init__(self): super().__init__(); self.ids=set(); self.refs=[]; self.languages=set()
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        if "id" in a:
-            if a["id"] in self.ids: issues.append("duplicate id "+a["id"])
-            self.ids.add(a["id"])
-        for k in ("href","src","for"):
-            if k in a: self.refs.append((k,a[k]))
-for page in root.glob("*.html"):
-    c=Check(); c.feed(page.read_text())
-    for k,v in c.refs:
-        if k=="for" or v.startswith("#"):
-            if v.lstrip("#") not in c.ids: issues.append(f"{page}: missing id "+v)
-        elif ":" not in v and not (root/v.split("#")[0]).exists(): issues.append(f"{page}: missing asset "+v)
-if {p.name for p in (root/"docs/de").glob("*.md")} != {p.name for p in (root/"docs/en").glob("*.md")}:
-    issues.append("language file parity")
-phases=re.findall(r"^\| (\d{3}) \|",(root/"ROADMAP.md").read_text(),re.M)
-if phases != [f"{i:03d}" for i in range(1,101)]: issues.append("phase count/order")
-if {p.name for p in (root/"templates/de").glob("*.md")} != {p.name for p in (root/"templates/en").glob("*.md")}:
-    issues.append("template language parity")
-if len(list((root/"assets/projects").glob("*.svg"))) != 12: issues.append("project illustration count")
-for name,start,end in [("ROADMAP-V4.md",101,120),("ROADMAP-V5.md",121,200)]:
-    phases=re.findall(r"^\| (\d{3}) \|",(root/name).read_text(),re.M)
-    if phases != [f"{i:03d}" for i in range(start,end+1)]: issues.append(name+" phase count/order")
-if issues: raise SystemExit("\n".join(issues))
-print("PASS: SVG XML, local links, HTML references, language file parity, 200 phases")
+        if tag in ('script','form','iframe'): errors.append('forbidden element '+tag)
+        if tag=='section': self.languages.add(a.get('lang'))
+        if 'id' in a:
+            if a['id'] in self.ids: errors.append('duplicate ID '+a['id'])
+            self.ids.add(a['id'])
+        self.refs.extend(a[k] for k in ('href','src') if k in a)
+c=Check(); c.feed((root/'index.html').read_text())
+if c.languages != {'de','en'}: errors.append('missing language section')
+for ref in c.refs:
+    if ref.startswith('#') and ref[1:] not in c.ids: errors.append('missing anchor '+ref)
+    elif not ref.startswith('#') and ':' not in ref and not (root/ref.split('#')[0]).exists(): errors.append('missing asset '+ref)
+for pattern in ('**/*.js','**/*.cjs','**/ROADMAP*.md','**/workspace.html'):
+    if list(root.glob(pattern)): errors.append('out-of-scope '+pattern)
+for name in ('templates','tests','assets/projects'):
+    if (root/name).exists(): errors.append('out-of-scope '+name)
+if errors: raise SystemExit('\n'.join(errors))
+print('PASS: customer scope, DE/EN parity, SVG and static links')
