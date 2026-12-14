@@ -1,3 +1,3 @@
-# Maintaining the customer center
+# Customer information only / Nur Kundeninformationen
 
-Keep German and English content equivalent. Do not publish customer names, credentials, private project data, unverified metrics, prices or legal guarantees. Review all links and run `python3 scripts/check.py` before merging. See [design system](docs/design-system.md) and [roadmap](ROADMAP.md).
+Maintain bilingual information about services, offers, process, FAQ, contact and data handling. Do not add product concepts, project galleries, development roadmaps, experiments, workspaces, interactive advisors, customer data or credentials. Technical maintenance of this static site is allowed. No fixed pricing or delivery promises unless approved. Run `python3 scripts/check.py` before merging. DE/EN parity is required.
